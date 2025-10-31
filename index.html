@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaborSv</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔝 NAVBAR -->
+  <nav class="main-nav">
+    <div class="Nombre-nav">
+      <a href="index.html">SaborSv</a>
+    </div>
+
+    <!-- 🔍 Barra de búsqueda -->
+    <form class="search-form">
+      <input type="text" placeholder="Buscar receta..." id="buscar">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- ☰ Menú desplegable -->
+    <div class="dropdown">
+      <button class="dropbtn">☰</button>
+      <div class="dropdown-content">
+        <li><a href="bebidas.html">Bebidas</a></li>
+        <li><a href="postres.html">Postres</a></li>
+        <li><a href="platillos.html">Platillos</a></li>
+        <li><a href="agregarreceta.html">Agregar</a></li>
+      </div>
+    </div>
+
+    <!-- Botón de iniciar sesión -->
+    <a href="#" class="btn-login" id="abrir-login">Iniciar sesión</a>
+  </nav>
+
+
+<!--carrusel-->
+  <div class="carrusel">
+  <div class="slides">
+    <div class="slide active">
+      <img src="imagenes/pupusas.jpg" alt="">
+    </div>
+    <div class="slide">
+      <img src="imagenes/carne asada.webp" alt="">
+    </div>
+    <div class="slide">
+      <img src="imagenes/jamaica.avif" alt="">
+    </div>
+  </div>
+
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+
+<section class="recetas-section">
+  <h2>Recetas Destacadas</h2>
+  <div class="recetas-grid">
+    
+    <div class="receta-card">
+      <img src="imagenes/horchata.avif" alt="Fresco de Horchata">
+      <h3>Fresco de Horchata</h3>
+      <button onclick="verRecetaDestacada('horchata')">Ver receta</button>
+    </div>
+
+    <div class="receta-card">
+      <img src="imagenes/pupusas.jpg" alt="Pupusas">
+      <h3>Pupusas</h3>
+      <button onclick="verRecetaDestacada('pupusas')">Ver receta</button>
+    </div>
+
+    <div class="receta-card">
+      <img src="imagenes/yuka frita.jpg" alt="Yuca Frita">
+      <h3>Yuca Frita</h3>
+      <button onclick="verRecetaDestacada('yuca')">Ver receta</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal para receta destacada -->
+<div id="modalDestacada" class="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarModalDestacada()">&times;</span>
+    <h2 id="tituloDestacada"></h2>
+    <h4>Ingredientes:</h4>
+    <ul id="ingredientesDestacada"></ul>
+    <h4>Preparación:</h4>
+    <p id="preparacionDestacada"></p>
+  </div>
+</div>
+
+
+  <!-- 🧩 Modal Login -->
+  <div id="modal-login" class="modal">
+    <div class="modal-content">
+      <span class="cerrar">&times;</span>
+      <h2>Inicia sesión o regístrate</h2>
+      <div class="login-container">
+        <form class="login-form">
+          <h3>Iniciar sesión</h3>
+          <input type="text" placeholder="Correo electrónico" required>
+          <input type="password" placeholder="Contraseña" required>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form class="register-form">
+          <h3>Registrarse</h3>
+          <input type="text" placeholder="Nombre completo" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <input type="password" placeholder="Contraseña" required>
+          <button type="submit">Crear cuenta</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⚫ Footer -->
+  <footer class="container-footer">
+    <p>&copy; El Sabor Digital - Portal de Recetas</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

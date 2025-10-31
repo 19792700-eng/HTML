@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bebidas Típicas Salvadoreñas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    
+    h2 {
+      text-align: center;
+      margin: 30px 0;
+      color: #d32f2f;
+      font-size: 2.2rem;
+    }
+    
+    .bebidas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .bebida-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      width: 250px;
+      height: 350px;
+      margin: 0 auto;
+    }
+    
+    .bebida-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .bebida-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .bebida-card h3 {
+      padding: 15px;
+      text-align: center;
+      color: #d32f2f;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .bebida-card button {
+      display: block;
+      width: 80%;
+      margin: 0 auto 20px;
+      padding: 10px;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+    
+    .bebida-card button:hover {
+      background-color: #b71c1c;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .cerrar {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+    
+    .cerrar:hover {
+      color: #000;
+    }
+    
+    #tituloReceta {
+      color: #d32f2f;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eee;
+    }
+    
+    #ingredientes {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    
+    #ingredientes li {
+      margin-bottom: 8px;
+    }
+    
+    #preparacion {
+      line-height: 1.7;
+      margin-top: 15px;
+    }
+    
+    @media (max-width: 768px) {
+      .bebidas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .modal-content {
+        width: 95%;
+        margin: 10% auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Bebidas Típicas de El Salvador</h2>
+</header>
+
+<main>
+  <div class="bebidas-grid">
+    <div class="bebida-card">
+      <img src="imagenes/horchata.avif" alt="Horchata Salvadoreña servida en un vaso">
+      <h3>Horchata </h3>
+      <button onclick="verReceta('horchata')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/atol de elote.webp" alt="Atol de Elote servido en una olla">
+      <h3>Atol de Elote</h3>
+      <button onclick="verReceta('atolElote')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/fresco de ensalada.jpg" alt="Fresco de Ensalada con frutas picadas">
+      <h3>Fresco de Ensalada</h3>
+      <button onclick="verReceta('ensalada')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/jamaica.avif" alt="Agua de Jamaica servida en una jarra">
+      <h3>Jamaica</h3>
+      <button onclick="verReceta('jamaica')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/tamarindo.jpg" alt="Fresco de Tamarindo en un vaso">
+      <h3>Fresco de Tamarindo</h3>
+      <button onclick="verReceta('tamarindo')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/cebada.jpg" alt="Cebada Salvadoreña en un vaso">
+      <h3>Cebada </h3>
+      <button onclick="verReceta('cebada')">Ver receta</button>
+    </div>
+
+    <div class="bebida-card">
+      <img src="imagenes/chan.jpg" alt="Fresco de Chan con semillas de chan">
+      <h3>Fresco de Chan</h3>
+      <button onclick="verReceta('chan')">Ver receta</button>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div id="modalReceta" class="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h2 id="tituloReceta"></h2>
+    <h4>Ingredientes:</h4>
+    <ul id="ingredientes"></ul>
+    <h4>Preparación:</h4>
+    <p id="preparacion"></p>
+  </div>
+</div>
+
+<script>
+  // Base de datos de recetas
+  const recetas = {
+    horchata: {
+      titulo: "Horchata Salvadoreña",
+      ingredientes: [
+        "1 libra de morro (semillas)",
+        "1 taza de arroz",
+        "1 taza de maní (cacahuates)",
+        "1 raja de canela",
+        "Azúcar al gusto",
+        "Agua",
+        "Hielo"
+      ],
+      preparacion: "Lavar bien el morro, el arroz y el maní. Tostar ligeramente el morro. Licuar todos los ingredientes con agua. Colar la mezcla y endulzar con azúcar al gusto. Servir frío con hielo."
+    },
+    atolElote: {
+      titulo: "Atol de Elote",
+      ingredientes: [
+        "6 elotes tiernos",
+        "1 litro de agua",
+        "1 raja de canela",
+        "1 taza de azúcar",
+        "1 cucharadita de sal",
+        "1 taza de leche (opcional)"
+      ],
+      preparacion: "Desgranar los elotes y licuarlos con un poco de agua. Colar la mezcla. En una olla, cocinar la mezcla con el resto del agua, canela, azúcar y sal. Revolver constantemente hasta que espese. Agregar leche si se desea. Servir caliente."
+    },
+    ensalada: {
+      titulo: "Fresco de Ensalada",
+      ingredientes: [
+        "1 piña madura",
+        "1 naranja",
+        "1 manzana",
+        "1 plátano maduro",
+        "Azúcar al gusto",
+        "Agua",
+        "Hielo"
+      ],
+      preparacion: "Pelar y picar todas las frutas en trozos pequeños. Licuar la piña y la naranja con agua. Mezclar con las demás frutas picadas. Endulzar con azúcar al gusto. Servir frío con hielo."
+    },
+    jamaica: {
+      titulo: "Agua de Jamaica",
+      ingredientes: [
+        "2 tazas de flor de jamaica",
+        "1 litro de agua",
+        "1 taza de azúcar (o al gusto)",
+        "Hielo"
+      ],
+      preparacion: "Hervir el agua y añadir la flor de jamaica. Dejar reposar por 20-30 minutos. Colar la infusión y añadir azúcar mientras está caliente para que se disuelva bien. Enfriar y servir con hielo."
+    },
+    tamarindo: {
+      titulo: "Fresco de Tamarindo",
+      ingredientes: [
+        "1 libra de tamarindo con cáscara",
+        "1 litro de agua",
+        "1 taza de azúcar (o al gusto)",
+        "Hielo"
+      ],
+      preparacion: "Hervir el tamarindo con agua hasta que se ablande la cáscara. Dejar enfriar y extraer la pulpa. Colar para separar las semillas y fibras. Mezclar con más agua y azúcar al gusto. Servir frío con hielo."
+    },
+    cebada: {
+      titulo: "Cebada Salvadoreña",
+      ingredientes: [
+        "1 taza de cebada perlada",
+        "1 litro de agua",
+        "1 raja de canela",
+        "1 taza de azúcar (o al gusto)",
+        "Jugo de limón (opcional)",
+        "Hielo"
+      ],
+      preparacion: "Cocinar la cebada en agua con canela hasta que esté suave. Colar y reservar el líquido. Endulzar el líquido con azúcar. Se puede licuar parte de la cebada cocida para dar más cuerpo. Enfriar y servir con hielo. Añadir un poco de jugo de limón si se desea."
+    },
+    chan: {
+      titulo: "Fresco de Chan",
+      ingredientes: [
+        "1/4 taza de semillas de chan",
+        "1 litro de agua",
+        "1 taza de azúcar (o al gusto)",
+        "Jugo de limón",
+        "Hielo"
+      ],
+      preparacion: "Remojar las semillas de chan en agua durante 30 minutos hasta que formen una gelatina. En una jarra, mezclar el agua, azúcar y jugo de limón. Agregar las semillas de chan hidratadas. Revolver bien y servir frío con hielo."
+    }
+  };
+
+  // Función para mostrar receta
+  function verReceta(tipo) {
+    const receta = recetas[tipo];
+    if (receta) {
+      document.getElementById('tituloReceta').textContent = receta.titulo;
+      
+      const ingredientesLista = document.getElementById('ingredientes');
+      ingredientesLista.innerHTML = '';
+      receta.ingredientes.forEach(ingrediente => {
+        const li = document.createElement('li');
+        li.textContent = ingrediente;
+        ingredientesLista.appendChild(li);
+      });
+      
+      document.getElementById('preparacion').textContent = receta.preparacion;
+      document.getElementById('modalReceta').style.display = 'block';
+    }
+  }
+
+  // Función para cerrar modal
+  function cerrarModal() {
+    document.getElementById('modalReceta').style.display = 'none';
+  }
+
+  // Cerrar modal al hacer clic fuera del contenido
+  window.onclick = function(event) {
+    const modal = document.getElementById('modalReceta');
+    if (event.target === modal) {
+      cerrarModal();
+    }
+  }
+</script>
+</body>
+</html>

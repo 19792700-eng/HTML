@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<section class="postres-section">
+  <h2>Postres Típicos de El Salvador</h2>
+  <div class="postres-grid">
+
+    <!-- Fila 1 -->
+    <div class="postre-card">
+      <img src="imagenes/dulce de leche.jpg" alt="Dulce de Leche">
+      <h3>Dulce de Leche</h3>
+      <button onclick="verReceta('dulceLeche')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/conserva.jpg" alt="Conserva">
+      <h3>Conserva</h3>
+      <button onclick="verReceta('conserva')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/alboroto.jpg" alt="Alboroto">
+      <h3>Alboroto</h3>
+      <button onclick="verReceta('alboroto')">Ver receta</button>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="postre-card">
+      <img src="imagenes/arroz en leche.jpg" alt="Arroz en Leche">
+      <h3>Arroz en Leche</h3>
+      <button onclick="verReceta('arrozEnLeche')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/canoas.png" alt="Canoas">
+      <h3>Canoas</h3>
+      <button onclick="verReceta('canoas')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/pleada.jpg" alt="Poleada">
+      <h3>Poleada</h3>
+      <button onclick="verReceta('poleada')">Ver receta</button>
+    </div>
+
+    <!-- Fila 3 -->
+    <div class="postre-card">
+      <img src="imagenes/quesadillas.webp" alt="Quesadillas">
+      <h3>Quesadillas</h3>
+      <button onclick="verReceta('quesadillas')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/marquesote.webp" alt="Marquesote">
+      <h3>Marquesote</h3>
+      <button onclick="verReceta('marquesote')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/jocote en miel.webp" alt="Jocote en Miel">
+      <h3>Jocote en Miel</h3>
+      <button onclick="verReceta('jocote')">Ver receta</button>
+    </div>
+
+    <!-- Fila 4 -->
+    <div class="postre-card">
+      <img src="imagenes/torrejas.jpg" alt="Torreja">
+      <h3>Torreja</h3>
+      <button onclick="verReceta('torreja')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/empanadas.jpg" alt="Empanadas">
+      <h3>Empanadas</h3>
+      <button onclick="verReceta('empanadas')">Ver receta</button>
+    </div>
+    <div class="postre-card">
+      <img src="imagenes/nuegados.jpg" alt="Nuegados">
+      <h3>Nuegados</h3>
+      <button onclick="verReceta('nuegados')">Ver receta</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal para receta -->
+<div id="modalPostre" class="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h2 id="tituloPostre"></h2>
+    <h4>Ingredientes:</h4>
+    <ul id="ingredientesPostre"></ul>
+    <h4>Preparación:</h4>
+    <p id="preparacionPostre"></p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

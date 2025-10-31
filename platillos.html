@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platillos Salvadoreños</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVBAR -->
+  <nav>
+    <h1>Comida Salvadoreña</h1>
+    <button id="btnLogin">Iniciar Sesión</button>
+  </nav>
+
+  <!-- CARRUSEL -->
+  <div class="carrusel">
+    <button class="prev">&#10094;</button>
+    <div class="slide active">Slide 1</div>
+    <div class="slide">Slide 2</div>
+    <div class="slide">Slide 3</div>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <!-- RECETAS DESTACADAS -->
+  <section class="recetas-destacadas">
+    <div class="receta" data-receta="horchata">
+      <h3>Horchata</h3>
+      <button class="ver-receta">Ver Receta</button>
+    </div>
+    <div class="receta" data-receta="pupusas">
+      <h3>Pupusas</h3>
+      <button class="ver-receta">Ver Receta</button>
+    </div>
+    <div class="receta" data-receta="yuca">
+      <h3>Yuca Frita</h3>
+      <button class="ver-receta">Ver Receta</button>
+    </div>
+  </section>
+
+  <!-- MODAL RECETAS -->
+  <div id="modalDestacada" class="modal">
+    <div class="modal-content">
+      <span class="cerrarDestacada">&times;</span>
+      <h2 id="tituloDestacada"></h2>
+      <ul id="ingredientesDestacada"></ul>
+      <p id="preparacionDestacada"></p>
+    </div>
+  </div>
+
+  <!-- MODAL POSTRES -->
+  <div id="modalPostre" class="modal">
+    <div class="modal-content">
+      <span class="cerrarPostre">&times;</span>
+      <h2 id="tituloPostre"></h2>
+      <ul id="ingredientesPostre"></ul>
+      <p id="preparacionPostre"></p>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN -->
+  <div id="modalLogin" class="modal">
+    <div class="modal-content login-content">
+      <span class="cerrarLogin">&times;</span>
+      <h2>Iniciar Sesión</h2>
+      <div class="login-container">
+        <input type="text" placeholder="Usuario" id="usuario">
+        <input type="password" placeholder="Contraseña" id="contraseña">
+        <button id="btnSimularLogin">Entrar</button>
+        <p>¿No tienes cuenta? <a href="#">Crear cuenta</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
