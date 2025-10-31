@@ -7,71 +7,85 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- NAVBAR -->
-  <nav>
-    <h1>Comida Salvadoreña</h1>
-    <button id="btnLogin">Iniciar Sesión</button>
-  </nav>
+  <h1 class="titulo">Platillos Salvadoreños</h1>
 
-  <!-- CARRUSEL -->
-  <div class="carrusel">
-    <button class="prev">&#10094;</button>
-    <div class="slide active">Slide 1</div>
-    <div class="slide">Slide 2</div>
-    <div class="slide">Slide 3</div>
-    <button class="next">&#10095;</button>
-  </div>
-
-  <!-- RECETAS DESTACADAS -->
-  <section class="recetas-destacadas">
-    <div class="receta" data-receta="horchata">
-      <h3>Horchata</h3>
-      <button class="ver-receta">Ver Receta</button>
-    </div>
+  <section class="platillos">
     <div class="receta" data-receta="pupusas">
+      <img src="imagenes/pupusas.jpg" alt="Pupusas">
       <h3>Pupusas</h3>
-      <button class="ver-receta">Ver Receta</button>
+      <button class="ver-receta">Ver receta</button>
     </div>
-    <div class="receta" data-receta="yuca">
-      <h3>Yuca Frita</h3>
-      <button class="ver-receta">Ver Receta</button>
+
+    <div class="receta" data-receta="tamales">
+      <img src="imagenes/tamales.png" alt="Tamales">
+      <h3>Tamales</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="panpollo">
+      <img src="imagenes/pan con pollo.webp" alt="Pan con Pollo">
+      <h3>Pan con Pollo</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="sopagallina">
+      <img src="imagenes/sopa de gallina inida.jpg" alt="Sopa de Gallina India">
+      <h3>Sopa de Gallina India</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="sopapata">
+      <img src="imagenes/sopa de pata.jpg" alt="Sopa de Pata">
+      <h3>Sopa de Pata</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="sopares">
+      <img src="imagenes/sopa de res.webp" alt="Sopa de Res">
+      <h3>Sopa de Res</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="sopamariscos">
+      <img src="imagenes/sopa de mariscos.jpg" alt="Sopa de Mariscos">
+      <h3>Sopa de Mariscos</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="mariscada">
+      <img src="imagenes/mariscada.jpg" alt="Mariscada">
+      <h3>Mariscada</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="carneasada">
+      <img src="imagenes/carne asada.webp" alt="Carne Asada">
+      <h3>Carne Asada</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="costillas">
+      <img src="imagenes/costillas.jpg" alt="Costillas a la Barbacoa">
+      <h3>Costillas a la Barbacoa</h3>
+      <button class="ver-receta">Ver receta</button>
+    </div>
+
+    <div class="receta" data-receta="carneguisada">
+      <img src="imagenes/carne guisada.webp" alt="Carne Guisada">
+      <h3>Carne Guisada</h3>
+      <button class="ver-receta">Ver receta</button>
     </div>
   </section>
 
-  <!-- MODAL RECETAS -->
-  <div id="modalDestacada" class="modal">
-    <div class="modal-content">
-      <span class="cerrarDestacada">&times;</span>
-      <h2 id="tituloDestacada"></h2>
-      <ul id="ingredientesDestacada"></ul>
-      <p id="preparacionDestacada"></p>
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-texto"></p>
     </div>
   </div>
 
-  <!-- MODAL POSTRES -->
-  <div id="modalPostre" class="modal">
-    <div class="modal-content">
-      <span class="cerrarPostre">&times;</span>
-      <h2 id="tituloPostre"></h2>
-      <ul id="ingredientesPostre"></ul>
-      <p id="preparacionPostre"></p>
-    </div>
-  </div>
-
-  <!-- MODAL LOGIN -->
-  <div id="modalLogin" class="modal">
-    <div class="modal-content login-content">
-      <span class="cerrarLogin">&times;</span>
-      <h2>Iniciar Sesión</h2>
-      <div class="login-container">
-        <input type="text" placeholder="Usuario" id="usuario">
-        <input type="password" placeholder="Contraseña" id="contraseña">
-        <button id="btnSimularLogin">Entrar</button>
-        <p>¿No tienes cuenta? <a href="#">Crear cuenta</a></p>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

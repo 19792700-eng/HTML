@@ -788,3 +788,109 @@ footer {
 .prev { left: 15px; }
 .next { right: 15px; }
 
+/* =========================
+   MEDIA QUERIES PARA RESPONSIVE
+============================= */
+
+/* Tablets y pantallas medianas */
+@media screen and (max-width: 900px) {
+  .recetas-grid, .bebidas-grid, .platillos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carrusel img {
+    height: 50vh;
+  }
+
+  .search-form {
+    flex-direction: column;
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .search-form input, .search-form button {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .Nombre-nav a {
+    font-size: 20px;
+  }
+}
+
+/* Móviles pequeños */
+@media screen and (max-width: 600px) {
+  .recetas-grid, .bebidas-grid, .platillos {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 0 15px;
+  }
+
+  .carrusel img {
+    height: 40vh;
+  }
+
+  .Nombre-nav a {
+    font-size: 18px;
+  }
+
+  .dropbtn {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .btn-login {
+    margin: 10px 0 0 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .search-form {
+    margin: 10px 0;
+  }
+
+  .search-form input, .search-form button {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .prev, .next {
+    padding: 10px;
+    font-size: 18px;
+  }
+
+  .receta-card, .bebida-card, .postre-card {
+    width: 90%;
+    height: auto;
+  }
+
+  .receta-card img, .bebida-card img, .postre-card img {
+    height: 180px;
+  }
+
+  .agregar-receta {
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+/* Extra pequeño (móviles muy pequeños) */
+@media screen and (max-width: 400px) {
+  .Nombre-nav a {
+    font-size: 16px;
+  }
+
+  .dropbtn, .btn-login, .search-form button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .carrusel img {
+    height: 30vh;
+  }
+}
